@@ -1,0 +1,128 @@
+---
+import { PLANS, formatEur } from '../data/zuvacka';
+---
+
+<section class="section band-pricing" id="cennik">
+  <div class="container">
+    <div class="sec-head-center">
+      <p class="eyebrow c-pink-soft">AKO FUNGUJE CENNÍK</p>
+      <h2 class="sec-title">PLATÍŠ LEN KEĎ<br /><span class="c-pink">REÁLNE HRÁŠ.</span></h2>
+      <p class="sec-sub">
+        Žiadne kredity, žiadne zložitosti. Ceny sú priamo v eurách (€). Prepni si stav servera nižšie a uvidíš rozdiel hneď.
+      </p>
+    </div>
+
+    <!-- Interactive Zapnutý / Vypnutý Model Demo -->
+    <div class="model-demo" id="modelDemo">
+      <div class="state-switch" role="group" aria-label="Prepínač stavu servera">
+        <button type="button" class="state-btn active-on" id="stateOnBtn" aria-pressed="true">
+          <span class="st-dot"></span> ZAPNUTÝ
+        </button>
+        <button type="button" class="state-btn" id="stateOffBtn" aria-pressed="false">
+          <span class="st-dot"></span> VYPNUTÝ
+        </button>
+      </div>
+
+      <p class="model-desc" id="modelDescText">
+        <strong>Hráte s partiou:</strong> platíš len za bežiace hodiny (alebo zvýhodnený víkendový / 14-dňový balík).
+      </p>
+
+      <div class="model-rate" id="modelRateBox">
+        <small id="modelRateLabel">Bubble (2 GB RAM)</small>
+        <strong id="modelRateValue">0,03 € / hod</strong>
+      </div>
+    </div>
+
+    <!-- Duration Switcher -->
+    <div class="duration-bar" role="group" aria-label="Typ balíka">
+      <button type="button" class="dur-btn active" data-dur="hourly">Hodinový (zapnutý = platíš)</button>
+      <button type="button" class="dur-btn" data-dur="weekend">Víkend (3 dni)</button>
+      <button type="button" class="dur-btn" data-dur="twoWeek">2 týždne (14 dní)</button>
+    </div>
+
+    <!-- Exact 3 PPTX Plans: Bubble / Puff / Stretch -->
+    <div class="plans-grid">
+      {PLANS.map((plan) => (
+        <article class={`plan-card${plan.featured ? ' is-featured' : ''}`}>
+          {plan.featured && <span class="plan-badge">NAJOBĽÚBENEJŠÍ</span>}
+
+          <div class="plan-head">
+            <h3 class="plan-name" style={`color: ${plan.accent}`}>{plan.name}</h3>
+            <span class="plan-players">{plan.players}</span>
+          </div>
+          <p class="plan-tagline">{plan.tagline}</p>
+
+          <div
+            class="plan-price-main"
+            data-hourly={`${formatEur(plan.hourlyEur)}<small>/hod</small>`}
+            data-weekend={`${formatEur(plan.weekendEur)}<small>/3 dni</small>`}
+            data-twoWeek={`${formatEur(plan.twoWeekEur)}<small>/14 dní</small>`}
+          >
+            {formatEur(plan.hourlyEur)}<small>/hod</small>
+          </div>
+
+          <div class="plan-specs-row">
+            <div class="spec-pill">
+              <small>RAM</small>
+              <strong>{plan.ramGb} GB</strong>
+            </div>
+            <div class="spec-pill">
+              <small>NVMe DISK</small>
+              <strong>{plan.diskGb} GB</strong>
+            </div>
+          </div>
+
+          <div class="plan-rates-mini">
+            <div class="rate-line"><span>Hodina</span><strong>{formatEur(plan.hourlyEur)}</strong></div>
+            <div class="rate-line"><span>Víkend (3 dni)</span><strong>{formatEur(plan.weekendEur)}</strong></div>
+            <div class="rate-line"><span>2 týždne (14 dní)</span><strong>{formatEur(plan.twoWeekEur)}</strong></div>
+            <div class="rate-line"><span>Vypnutý disk/mes</span><strong class="c-peach">{formatEur(plan.offlineMonthEur)}</strong></div>
+          </div>
+
+          <ul class="plan-perks">
+            {plan.perks.map((perk) => (
+              <li>{perk}</li>
+            ))}
+          </ul>
+
+          <button type="button" class="plan-btn" data-pick-plan={plan.id}>
+            VYBRAŤ {plan.name.toUpperCase()}
+          </button>
+        </article>
+      ))}
+    </div>
+
+    <!-- Interactive Cost Calculator -->
+    <div class="calc-card">
+      <div>
+        <h3 class="calc-title">Koľko reálne zaplatíš za mesiac?</h3>
+        <div class="calc-row">
+          <span>Vyber balík</span>
+        </div>
+        <div class="calc-pills" role="group" aria-label="Balík pre kalkulačku">
+          <button type="button" class="calc-pill active" data-calc-plan="bubble">Bubble (2 GB)</button>
+          <button type="button" class="calc-pill" data-calc-plan="puff">Puff (4 GB)</button>
+          <button type="button" class="calc-pill" data-calc-plan="stretch">Stretch (8 GB)</button>
+        </div>
+
+        <div class="calc-row">
+          <label for="hoursSlider">Odohraných hodín týždenne</label>
+          <strong class="c-yellow" id="hoursLabel">8 hod / týždeň</strong>
+        </div>
+        <input type="range" id="hoursSlider" min="2" max="40" value="8" step="1" class="pink-slider" />
+      </div>
+
+      <div class="calc-output">
+        <small>Odhad spolu za mesiac</small>
+        <div class="calc-total" id="calcTotal">1,06 €</div>
+        <p class="calc-breakdown" id="calcBreakdown">
+          32 hod × 0,03 € (0,96 €) + úložisko 5 GB (0,10 €)
+        </p>
+      </div>
+    </div>
+
+    <p class="payments-foot">
+      Vypnutý server: 0,02 € / GB / mesiac · Platba priamo v € cez <strong>Stripe</strong> (karta, Apple/Google Pay) a <strong>Paysafecard</strong>
+    </p>
+  </div>
+</section>

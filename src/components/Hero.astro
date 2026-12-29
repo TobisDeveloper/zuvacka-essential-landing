@@ -1,0 +1,69 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="section band-hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-brand-chip">
+        <img src={`${base}/assets/zuvacka-logo.png`} alt="" class="pixel-img" width="22" height="20" />
+        <span>Pay-as-you-play hosting · iba v €</span>
+      </div>
+
+      <h1 class="hero-title">
+        ZAPNEŠ.<br />
+        HRÁŠ.<br />
+        VYPNEŠ.<br />
+        <span class="c-pink">NEPLATÍŠ.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Jednoduchý Minecraft &amp; FiveM hosting bez mesačného vyhadzovania peňazí.{' '}
+        <strong>Zapnutý server = platíš.</strong> Keď nehráš, platíš len drobné za bezpečné uloženie sveta.
+      </p>
+
+      <div class="hero-price-strip">
+        <div class="price-chip"><span>Bubble 2 GB</span> <strong>0,03 €/hod</strong></div>
+        <div class="price-chip"><span>Víkend (3 dni)</span> <strong>od 1,09 €</strong></div>
+        <div class="price-chip"><span>Vypnutý disk</span> <strong>0,02 €/GB/mes</strong></div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-pink" data-open-launch id="heroCtaBtn">
+          ⚡ VYTVORIŤ SERVER
+        </button>
+        <a href="#cennik" class="btn-ghost">Pozrieť cenník ↓</a>
+      </div>
+
+      <div class="hero-trust">
+        <span class="trust-item"><span class="dot-mint" aria-hidden="true"></span> EU servery · nízky ping</span>
+        <span class="trust-item"><span class="pay-tag">Stripe</span> <span class="pay-tag">Paysafecard</span></span>
+        <span class="trust-item">Žiadne čakačky</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-stat float-on">
+        <small>Server zapnutý</small>
+        <strong class="c-mint">od 0,03 € / hod</strong>
+      </div>
+
+      <video
+        class="hero-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster={`${base}/assets/heroposter.webp`}
+        aria-label="Minecraft kamoši letiaci spolu na happy ghastovi"
+      >
+        <source src={`${base}/assets/hero.webm`} type="video/webm" />
+      </video>
+
+      <div class="float-stat float-off">
+        <small>Server vypnutý</small>
+        <strong class="c-peach">len 0,02 € / GB</strong>
+      </div>
+    </div>
+  </div>
+</section>

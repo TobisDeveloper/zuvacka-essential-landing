@@ -1,33 +1,30 @@
-# Zuvacka.eu — Essential-Style Landing Page (Pastel Rainbow Edition)
+# Zuvacka.eu — Astro Landing Page
 
-A high-conversion landing page for **Zuvacka.eu** (Minecraft & FiveM game server hosting) inspired by the architectural pixel style of the Essential Mod website — featuring a pure-black 4-column hairline grid, pastel rainbow tinted section bands, edge-to-edge sticky navbar CTA, animated transparent WebM Minecraft character loops, interactive credit estimator, bilingual **EN / SK** toggle, and a scrolling pastel rainbow marquee footer.
+Slovenský landing page pre **Zuvacka.eu** (Minecraft & FiveM hosting) postavený v **Astro** s originálnou pastelovo-dúhovou identitou vychádzajúcou z ružového pixel loga Zuvacky (`#FF4A9F` / `#E51A7A` / `#FFC3DF` / `#231B20`).
 
-## Features
+## Hlavné funkcie
 
-- **Exact Essential-Mod-inspired structure**: 4-column structural vertical hairline grid, sticky top bar with edge-to-edge `START SERVER` CTA block, bold `Silkscreen` pixel display headings, `IBM Plex Mono` dashed annotations, and full-bleed rainbow pixel marquee footer.
-- **Pastel rainbow palette**: Curated dark-tinted bands glowing into pastel peach, bubblegum pink, lavender, mint, sky blue, and butter yellow.
-- **Real animated assets**: Transparent VP9 `.webm` character loops with `.webp` poster fallbacks from `chlebawebassets`.
-- **High-conversion tools**:
-  - Instant **Monthly / Credits** (`1 CR = €0.01`) billing toggle
-  - Side-by-side comparison vs. laggy free hosts
-  - Interactive squad size RAM & price estimator
-  - Testimonials carousel with dots & arrow controls
-  - Smooth FAQ accordion
-  - Launch Server configurator modal (`panel.zuvacka.eu`)
-  - Supported Versions modal
-  - EU consumer protection (§ 20a Act 108/2024 Z. z.) contract withdrawal modal
-- **Bilingual (EN / SK)**: Instant switcher in the navbar and mobile drawer.
+- **Pay-as-you-play model hneď na prvej obrazovke:** *Zapneš = platíš, vypneš = len úložisko 0,02 €/GB/mes.*
+- **Reálny cenník v EUR (bez kreditov):**
+  - **Bubble** (2 GB RAM / 5 GB disk): `0,03 €/hod` · `1,09 €/víkend` · `1,49 €/14 dní`
+  - **Puff** (4 GB RAM / 10 GB disk): `0,06 €/hod` · `2,49 €/víkend` · `3,59 €/14 dní`
+  - **Stretch** (8 GB RAM / 40 GB disk): `0,09 €/hod` · `4,49 €/víkend` · `6,59 €/14 dní`
+- **Platby:** Stripe (karta, Apple/Google Pay) + Paysafecard
+- **Interaktívny prepínač Zapnutý / Vypnutý server** + **kalkulačka mesačnej ceny**
+- **Hosting bez lagov:** 3 protismerne rolujúce rady ikon (Paper, Purpur, Fabric, Forge, NeoForge, ATM 10, Create, Cobblemon, FiveM…) s jemnou transparentnosťou za lietajúcim Stevom na elytre
+- **Kompletná slovenčina** + formulár pre odstúpenie od zmluvy (§ 20a zákona č. 108/2024 Z. z.)
 
-## Local Preview
-
-Open `index.html` via any static HTTP server:
+## Lokálny vývoj
 
 ```bash
-python3 -m http.server 8080
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:8080`.
+## Build & Nasadenie
 
-## Deployment
+```bash
+npm run build
+```
 
-Zero build step required — deploy directly to **GitHub Pages** from the `main` branch root (`/`).
+Workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automaticky buildne a nasadí Astro web na GitHub Pages po pushi na `main`.

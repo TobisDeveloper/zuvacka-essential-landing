@@ -1,0 +1,57 @@
+---
+import { MOD_ROWS, CORE_LOADERS } from '../data/zuvacka';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="section band-mods" id="mody">
+  <div class="container">
+    <div class="sec-head-center">
+      <p class="eyebrow c-peach">MODPACKY &amp; JADRÁ</p>
+      <h2 class="sec-title c-peach">HOSTING<br />BEZ LAGOV.</h2>
+      <p class="sec-sub">
+        Paper, Purpur, Fabric, Forge aj tisíce modpackov pripravené na pár klikov. Vyber si, nahodíš a letíš na 20 TPS.
+      </p>
+    </div>
+
+    <!-- Opposite-circulating rows of mod/loader icons behind flying transparent Steve -->
+    <div class="mods-stage" aria-label="Podporované mody, pluginy a serverové jadrá">
+      <div class="mods-wall" aria-hidden="true">
+        {MOD_ROWS.map((row, rowIdx) => (
+          <div class={`mods-row ${rowIdx % 2 === 0 ? 'scroll-left' : 'scroll-right'}`}>
+            {[...row, ...row].map((tile) => (
+              <div class="mod-tile" style={`background: ${tile.bg}; color: ${tile.fg};`}>
+                <span class="mod-short">{tile.short}</span>
+                <span class="mod-name">{tile.label}</span>
+                {tile.tag && <span class="mod-tag">{tile.tag}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="elytra-overlay">
+        <video
+          class="elytra-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          poster={`${base}/assets/steve_elytra-poster.webp`}
+          aria-label="Steve letiaci na elytre pred ikonami modov"
+        >
+          <source src={`${base}/assets/steve_elytra.webm`} type="video/webm" />
+        </video>
+      </div>
+    </div>
+
+    <!-- Clear core loader cards right below -->
+    <div class="loaders-strip">
+      {CORE_LOADERS.map((loader) => (
+        <div class="loader-card">
+          <strong style={`color: ${loader.color}`}>{loader.name}</strong>
+          <span>{loader.desc}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

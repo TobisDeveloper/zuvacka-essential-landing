@@ -1,0 +1,522 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import PricingSection from '../components/PricingSection.astro';
+import ModsShowcase from '../components/ModsShowcase.astro';
+import Footer from '../components/Footer.astro';
+import { PLANS, REVIEWS, FAQS, formatEur } from '../data/zuvacka';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const plansJson = JSON.stringify(PLANS);
+---
+
+<Layout>
+  <Navbar />
+
+  <main>
+    <Hero />
+    <PricingSection />
+    <ModsShowcase />
+
+    <!-- ========== PREČO ZUVACKA (2x2 Bento s animovanými postavami) ========== -->
+    <section class="section band-why" id="preco-my">
+      <div class="container">
+        <div class="sec-head-center">
+          <p class="eyebrow c-pink-soft">OD HRÁČOV PRE HRÁČOV</p>
+          <h2 class="sec-title c-pink-soft">PREČO PRÁVE<br />ZUVACKA?</h2>
+          <p class="sec-sub">
+            Žiadne korporátne nezmysly ani skryté predplatné. Presne to, čo sme sami chceli na hranie s kamošmi.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="why-media">
+              <video autoplay loop muted playsinline poster={`${base}/assets/steve_money_dance-poster.webp`} aria-label="Steve tancujúci s peniazmi">
+                <source src={`${base}/assets/steve_money_dance.webm`} type="video/webm" />
+              </video>
+            </div>
+            <div>
+              <p class="why-kicker c-yellow">Férová cena v €</p>
+              <h3>Koniec zbytočnému preplácaniu</h3>
+              <p>Hráš len cez víkend? Zober víkendový balík od 1,09 €. Alebo hodinový od 0,03 €/hod a server po hraní vypni.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-media">
+              <video autoplay loop muted playsinline poster={`${base}/assets/steve_bread_shine-poster.webp`} aria-label="Steve držiaci lesklý chlieb">
+                <source src={`${base}/assets/steve_bread_shine.webm`} type="video/webm" />
+              </video>
+            </div>
+            <div>
+              <p class="why-kicker c-peach">Hotové na 1 klik</p>
+              <h3>Čerstvý svet do 30 sekúnd</h3>
+              <p>Vyber verziu alebo modpack, napíš názov subdomény a hraj. Žiadny Linux terminál ani zdĺhavé nastavovanie.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-media">
+              <video autoplay loop muted playsinline poster={`${base}/assets/bedrock_break-poster.webp`} aria-label="Rozbíjanie bedrocku">
+                <source src={`${base}/assets/bedrock_break.webm`} type="video/webm" />
+              </video>
+            </div>
+            <div>
+              <p class="why-kicker c-lavender">Bedrock istota</p>
+              <h3>DDoS ochrana a NVMe disky</h3>
+              <p>Tvoje chunky a stavby sú v bezpečí na rýchlych európskych serveroch s aktívnou ochranou proti útokom.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="why-media">
+              <video autoplay loop muted playsinline poster={`${base}/assets/steve_wave-poster.webp`} aria-label="Steve mávajúci na pozdrav">
+                <source src={`${base}/assets/steve_wave.webm`} type="video/webm" />
+              </video>
+            </div>
+            <div>
+              <p class="why-kicker c-mint">Ľudská podpora</p>
+              <h3>Napíšeš nám ako kamošom</h3>
+              <p>Na Discorde aj e-maile odpovedajú reálni hráči zo Slovenska a Česka — bez robotických odpovedí.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== POROVNANIE & PANEL ========== -->
+    <section class="section band-compare">
+      <div class="container">
+        <div class="sec-head-center">
+          <p class="eyebrow c-mint">RÝCHLE POROVNANIE</p>
+          <h2 class="sec-title c-mint">PREČO UTEKAŤ Z<br />FREE HOSTINGOV?</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="panel-box">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Vlastnosť</th>
+                  <th>Free hosting</th>
+                  <th class="c-pink">Zuvacka</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Čakanie na štart</td>
+                  <td class="c-muted">10–40 min v rade</td>
+                  <td class="c-mint">~10 sekúnd</td>
+                </tr>
+                <tr>
+                  <td>Reklamy a popup okná</td>
+                  <td class="c-muted">Všade</td>
+                  <td class="c-mint">Žiadne reklamy</td>
+                </tr>
+                <tr>
+                  <td>Cena pri nečinnosti</td>
+                  <td class="c-muted">Server sa maže</td>
+                  <td class="c-mint">0,02 €/GB/mes</td>
+                </tr>
+                <tr>
+                  <td>Mody a pluginy</td>
+                  <td class="c-muted">Obmedzený výber</td>
+                  <td class="c-mint">Paper, Purpur, FTP</td>
+                </tr>
+                <tr>
+                  <td>Platba</td>
+                  <td class="c-muted">—</td>
+                  <td class="c-mint">Stripe &amp; Paysafecard</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-box">
+            <h3 style="margin-bottom: 16px; font-size: 1.12rem;">Čo dostaneš v paneli</h3>
+            <div class="panel-features">
+              <div class="pf-tile">
+                <strong class="c-pink-soft">AI pomocník</strong>
+                <span>Vysvetlí chybu v logu, keď spadne modpack.</span>
+              </div>
+              <div class="pf-tile">
+                <strong class="c-mint">Auto zálohy</strong>
+                <span>Jedným klikom sa vrátiš pred výbuch creepera.</span>
+              </div>
+              <div class="pf-tile">
+                <strong class="c-sky">Prístupy pre partiu</strong>
+                <span>Kamoš vie zapnúť server aj keď si v škole.</span>
+              </div>
+              <div class="pf-tile">
+                <strong class="c-yellow">Subdoména zdarma</strong>
+                <span>Pekná adresa tvojserver.zuvacka.eu bez portov.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECENZIE ========== -->
+    <section class="section band-reviews">
+      <div class="container">
+        <div class="sec-head-center">
+          <p class="eyebrow c-sky">KOMUNITA</p>
+          <h2 class="sec-title c-sky">ČO HOVORIA HRÁČI</h2>
+        </div>
+
+        <div class="reviews-grid">
+          {REVIEWS.map((r) => (
+            <article class="review-card">
+              <p>„{r.quote}“</p>
+              <span class="review-author" style={`color: ${r.accent}`}>{r.author}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section band-faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-visual">
+          <video autoplay loop muted playsinline poster={`${base}/assets/steve_spyglass-poster.webp`} aria-label="Steve s ďalekohľadom pozerajúci na otázky">
+            <source src={`${base}/assets/steve_spyglass.webm`} type="video/webm" />
+          </video>
+        </div>
+
+        <div>
+          <p class="eyebrow c-yellow">OTÁZKY &amp; ODPOVEDE</p>
+          <h2 class="sec-title c-yellow" style="margin-bottom: 24px;">FAQ</h2>
+
+          <div class="accordion">
+            {FAQS.map((item, idx) => (
+              <div class={`acc-item${idx === 0 ? ' is-open' : ''}`}>
+                <button type="button" class="acc-trigger" aria-expanded={idx === 0 ? 'true' : 'false'}>
+                  <span>{item.q}</span>
+                  <span class="acc-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="acc-panel">
+                  <p>{item.a}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA & NOVINKY ========== -->
+    <section class="section band-cta">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Pripravený na svet<br /><span class="c-pink">bez čakačky?</span></h2>
+            <p>Začni s balíkom Bubble už od 0,03 €/hod alebo na celý víkend za 1,09 €.</p>
+          </div>
+
+          <form class="cta-actions" id="newsletterForm">
+            <input type="email" class="news-input" id="newsEmail" placeholder="Tvoj e-mail na zľavy..." required />
+            <button type="submit" class="btn-pink">ODOBERAŤ</button>
+            <button type="button" class="btn-ghost" data-open-launch>Spustiť server →</button>
+          </form>
+        </div>
+        <p id="newsMsg" style="margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); text-align: right;" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- ========== LAUNCH SERVER MODAL ========== -->
+  <div class="modal-backdrop" id="launchModal" hidden aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="launchTitle">
+      <div class="modal-head">
+        <h2 id="launchTitle">SPUSTIŤ SERVER</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Zavrieť">&times;</button>
+      </div>
+      <form class="modal-body" id="launchForm">
+        <div class="form-field">
+          <label for="serverSoftware">Jadro / Modpack</label>
+          <select id="serverSoftware">
+            <option value="Paper 1.21.5">Paper 1.21.5 (Odporúčané)</option>
+            <option value="Purpur 1.21.5">Purpur 1.21.5</option>
+            <option value="Fabric Modpack">Fabric / Modpacky</option>
+            <option value="Forge / NeoForge">Forge / NeoForge</option>
+            <option value="Bedrock">Minecraft Bedrock</option>
+            <option value="FiveM">FiveM RP</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="serverPlan">Balík</label>
+          <select id="serverPlan">
+            {PLANS.map((p) => (
+              <option value={p.id} selected={p.featured}>
+                {p.name} — {p.ramGb} GB RAM / {p.diskGb} GB disk ({formatEur(p.hourlyEur)}/hod)
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="serverDuration">Režim platby</label>
+          <select id="serverDuration">
+            <option value="hourly">Hodinový (zapnutý = platíš)</option>
+            <option value="weekend">Víkendový (3 dni)</option>
+            <option value="twoWeek">2 týždne (14 dní)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="serverSub">Subdoména</label>
+          <div class="subdomain-wrap">
+            <input type="text" id="serverSub" placeholder="moje-smp" pattern="[a-zA-Z0-9-]+" required />
+            <span>.zuvacka.eu</span>
+          </div>
+        </div>
+
+        <div class="modal-summary">
+          <div>
+            <small class="c-muted">Cena v eurách</small><br />
+            <strong id="modalPriceText">0,06 € / hod</strong>
+          </div>
+          <span class="c-peach" id="modalDiskFee" style="font-family: var(--font-mono); font-size: 0.76rem;">
+            Vypnutý: 0,20 €/mes
+          </span>
+        </div>
+
+        <button type="submit" class="btn-pink" style="width: 100%; padding: 15px;">
+          POKRAČOVAŤ DO PANELU →
+        </button>
+        <p class="modal-note">Platba cez Stripe alebo Paysafecard na panel.zuvacka.eu</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== § 20a ODSTÚPENIE OD ZMLUVY ========== -->
+  <div class="modal-backdrop" id="withdrawModal" hidden aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="wdTitle">
+      <div class="modal-head">
+        <h2 id="wdTitle">ODSTÚPENIE OD ZMLUVY (§ 20a)</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Zavrieť">&times;</button>
+      </div>
+      <form class="modal-body" id="withdrawForm">
+        <p style="font-size: 0.88rem; color: var(--text-secondary);">
+          V súlade so zákonom č. 108/2024 Z. z. (§ 20a) môžeš odstúpiť od zmluvy online. Potvrdenie odošleme okamžite na tvoj e-mail.
+        </p>
+        <div class="form-field">
+          <label for="wdName">Meno a priezvisko</label>
+          <input type="text" id="wdName" required placeholder="Ján Novák" />
+        </div>
+        <div class="form-field">
+          <label for="wdEmail">E-mail účtu</label>
+          <input type="email" id="wdEmail" required placeholder="ty@example.sk" />
+        </div>
+        <div class="form-field">
+          <label for="wdOrder">Číslo objednávky</label>
+          <input type="text" id="wdOrder" required placeholder="ZUV-2026-0001" />
+        </div>
+        <button type="submit" class="btn-pink" style="width: 100%; padding: 14px;">
+          POTVRDIŤ ODSTÚPENIE
+        </button>
+        <p class="modal-note" id="wdResult" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script define:vars={{ plansJson }}>
+    const PLANS = JSON.parse(plansJson);
+    const fmt = (v) => v.toFixed(2).replace('.', ',') + ' €';
+
+    // Scroll progress bar on navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      const d = document.documentElement;
+      const max = d.scrollHeight - d.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (d.scrollTop / max) * 100)) : 0;
+      navbar.style.setProperty('--scroll-pct', pct + '%');
+    }, { passive: true });
+
+    // Mobile drawer
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileBtn?.addEventListener('click', () => {
+      const open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      mobileDrawer.hidden = true;
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Interactive Zapnutý / Vypnutý Model Toggle
+    const stateOnBtn = document.getElementById('stateOnBtn');
+    const stateOffBtn = document.getElementById('stateOffBtn');
+    const modelDesc = document.getElementById('modelDescText');
+    const modelRateBox = document.getElementById('modelRateBox');
+    const modelRateLabel = document.getElementById('modelRateLabel');
+    const modelRateValue = document.getElementById('modelRateValue');
+
+    function setModelState(isOn) {
+      stateOnBtn.classList.toggle('active-on', isOn);
+      stateOffBtn.classList.toggle('active-off', !isOn);
+      stateOnBtn.setAttribute('aria-pressed', String(isOn));
+      stateOffBtn.setAttribute('aria-pressed', String(isOn));
+      modelRateBox.classList.toggle('is-off', !isOn);
+
+      if (isOn) {
+        modelDesc.innerHTML = '<strong>Hráte s partiou:</strong> platíš len za bežiace hodiny (alebo zvýhodnený víkendový / 14-dňový balík).';
+        modelRateLabel.textContent = 'Bubble (2 GB RAM)';
+        modelRateValue.textContent = '0,03 € / hod';
+      } else {
+        modelDesc.innerHTML = '<strong>Server je vypnutý:</strong> za RAM a CPU neplatíš <strong>0 €</strong>. Ostáva len bezpečné uloženie sveta na disku.';
+        modelRateLabel.textContent = 'Úložisko 5 GB (0,02 €/GB)';
+        modelRateValue.textContent = '0,10 € / mes';
+      }
+    }
+    stateOnBtn?.addEventListener('click', () => setModelState(true));
+    stateOffBtn?.addEventListener('click', () => setModelState(false));
+
+    // Duration switcher on cards
+    let activeDur = 'hourly';
+    document.querySelectorAll('.dur-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDur = btn.dataset.dur;
+        document.querySelectorAll('.dur-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.plan-price-main').forEach((el) => {
+          el.innerHTML = el.dataset[activeDur];
+        });
+      });
+    });
+
+    // Monthly EUR calculator
+    let calcPlanId = 'bubble';
+    const hoursSlider = document.getElementById('hoursSlider');
+    const hoursLabel = document.getElementById('hoursLabel');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function updateCalc() {
+      const plan = PLANS.find((p) => p.id === calcPlanId) || PLANS[0];
+      const hrsWeek = Number(hoursSlider.value);
+      const hrsMonth = hrsWeek * 4;
+      const runCost = hrsMonth * plan.hourlyEur;
+      const diskCost = plan.offlineMonthEur;
+      hoursLabel.textContent = `${hrsWeek} hod / týždeň`;
+      calcTotal.textContent = fmt(runCost + diskCost);
+      calcBreakdown.textContent = `${hrsMonth} hod × ${fmt(plan.hourlyEur)} (${fmt(runCost)}) + úložisko ${plan.diskGb} GB (${fmt(diskCost)})`;
+    }
+
+    document.querySelectorAll('.calc-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        calcPlanId = pill.dataset.calcPlan;
+        document.querySelectorAll('.calc-pill').forEach((p) => p.classList.toggle('active', p === pill));
+        updateCalc();
+      });
+    });
+    hoursSlider?.addEventListener('input', updateCalc);
+    updateCalc();
+
+    // FAQ accordion
+    document.querySelectorAll('.acc-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.acc-item');
+        const wasOpen = item.classList.contains('is-open');
+        document.querySelectorAll('.acc-item').forEach((el) => {
+          el.classList.remove('is-open');
+          el.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Modals
+    const launchModal = document.getElementById('launchModal');
+    const withdrawModal = document.getElementById('withdrawModal');
+    const serverPlanSel = document.getElementById('serverPlan');
+    const serverDurSel = document.getElementById('serverDuration');
+    const modalPriceText = document.getElementById('modalPriceText');
+    const modalDiskFee = document.getElementById('modalDiskFee');
+
+    function syncModalPrice() {
+      const p = PLANS.find((x) => x.id === serverPlanSel.value) || PLANS[1];
+      const d = serverDurSel.value;
+      if (d === 'hourly') modalPriceText.textContent = `${fmt(p.hourlyEur)} / hod`;
+      if (d === 'weekend') modalPriceText.textContent = `${fmt(p.weekendEur)} / 3 dni`;
+      if (d === 'twoWeek') modalPriceText.textContent = `${fmt(p.twoWeekEur)} / 14 dní`;
+      modalDiskFee.textContent = `Vypnutý: ${fmt(p.offlineMonthEur)}/mes`;
+    }
+
+    function openModal(m) {
+      m.hidden = false;
+      m.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModals() {
+      [launchModal, withdrawModal].forEach((m) => {
+        m.hidden = true;
+        m.setAttribute('aria-hidden', 'true');
+      });
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-launch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mobileDrawer.hidden = true;
+        syncModalPrice();
+        openModal(launchModal);
+      });
+    });
+
+    document.querySelectorAll('[data-pick-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        serverPlanSel.value = btn.dataset.pickPlan;
+        serverDurSel.value = activeDur;
+        syncModalPrice();
+        openModal(launchModal);
+      });
+    });
+
+    serverPlanSel?.addEventListener('change', syncModalPrice);
+    serverDurSel?.addEventListener('change', syncModalPrice);
+    document.getElementById('withdrawBtn')?.addEventListener('click', () => openModal(withdrawModal));
+    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModals));
+    [launchModal, withdrawModal].forEach((m) => m?.addEventListener('click', (e) => {
+      if (e.target === m) closeModals();
+    }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+
+    document.getElementById('launchForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sw = document.getElementById('serverSoftware').value;
+      const sub = document.getElementById('serverSub').value.trim();
+      const url = `https://panel.zuvacka.eu/?plan=${encodeURIComponent(serverPlanSel.value)}&mode=${encodeURIComponent(serverDurSel.value)}&software=${encodeURIComponent(sw)}&sub=${encodeURIComponent(sub)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeModals();
+    });
+
+    document.getElementById('withdrawForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const res = document.getElementById('wdResult');
+      res.hidden = false;
+      res.style.color = 'var(--pastel-mint)';
+      res.textContent = 'Žiadosť zaznamenaná. Potvrdenie odosielame z legal@zuvacka.eu.';
+    });
+
+    document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('newsMsg');
+      msg.hidden = false;
+      msg.style.color = 'var(--pastel-mint)';
+      msg.textContent = 'Si prihlásený! Čakaj zľavy a novinky od Zuvacky.';
+      e.target.reset();
+    });
+  </script>
+</Layout>

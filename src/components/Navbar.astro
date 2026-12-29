@@ -1,0 +1,35 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="nav-shell">
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand" aria-label="Zuvacka.eu Domov">
+      <img src={`${base}/assets/zuvacka-logo.png`} alt="Zuvacka logo" class="brand-logo pixel-img" width="34" height="31" />
+      <span class="brand-word">ZUVACKA</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Hlavná navigácia">
+      <a href="#cennik">Cenník</a>
+      <a href="#mody">Mody</a>
+      <a href="#preco-my">Prečo my</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <button type="button" class="btn-pink" data-open-launch id="navCtaBtn">
+      ⚡ SPUSTIŤ SERVER
+    </button>
+
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Otvoriť menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <a href="#cennik">Cenník &amp; Model</a>
+    <a href="#mody">Mody a Jadrá</a>
+    <a href="#preco-my">Prečo my</a>
+    <a href="#faq">FAQ</a>
+    <button type="button" class="btn-pink" data-open-launch>⚡ SPUSTIŤ SERVER</button>
+  </div>
+</div>
