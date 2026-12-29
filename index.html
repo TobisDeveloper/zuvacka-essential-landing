@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zuvacka — Fast, Simple Minecraft Server Hosting</title>
+  <meta name="description" content="Host lag-free Minecraft & FiveM servers in seconds. Built by players for players with transparent credit pricing, instant Pterodactyl panel, AI helper, and zero queues." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="Zuvacka — Fast, Simple Minecraft Server Hosting" />
+  <meta property="og:description" content="No Aternos queues. No surprise bills. Just click and play on EU low-ping servers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zuvacka.eu/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-page structural 4-column hairline grid overlay (Essential Mod signature) -->
+  <div class="site-grid-lines" aria-hidden="true">
+    <div class="grid-lines-inner">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR (Exact Essential Mod Style) ========== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-progress" id="navProgress" aria-hidden="true"></div>
+    <div class="navbar-inner">
+      <a href="#top" class="brand" id="navBrand" aria-label="Zuvacka Home">
+        <span class="pixel-plus" aria-hidden="true"></span>
+        <span class="brand-word">ZUVACKA</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#compare" data-i18n="nav.compare">Why Us</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en" id="langEnBtn">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="sk" id="langSkBtn">SK</button>
+        </div>
+      </nav>
+
+      <button type="button" class="nav-cta" id="navCtaBtn" data-open-launch>
+        <svg class="cta-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+          <path d="M9 1L3 9H8L7 15L13 7H8L9 1Z" fill="currentColor"/>
+        </svg>
+        <span data-i18n="nav.cta">START SERVER</span>
+      </button>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#compare" data-i18n="nav.compare">Why Us</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <div class="mobile-lang-row">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="sk">Slovenčina</button>
+      </div>
+      <button type="button" class="mobile-cta" data-open-launch data-i18n="nav.cta">START SERVER</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero section-band">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            THE BEST<br />
+            WAY TO HOST<br />
+            MINECRAFT.
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Simple, fast, lag-free game servers built by real players. No queues, no surprise bills — just launch and play with your squad.
+          </p>
+
+          <div class="hero-cta-wrap">
+            <button type="button" class="hero-cta" id="heroCtaBtn" data-open-launch>
+              <svg class="cta-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M9 1L3 9H8L7 15L13 7H8L9 1Z" fill="currentColor"/>
+              </svg>
+              <span data-i18n="hero.cta">LAUNCH YOUR SERVER</span>
+            </button>
+            <div class="anno-branch" aria-hidden="true">
+              <span class="anno-line"></span>
+              <span class="anno-text" data-i18n="hero.note">Ready in 30 seconds · From €2.90/mo</span>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-versions">
+              <span data-i18n="hero.versions">MC 1.8 – 1.21.5 + FiveM</span>
+              <button type="button" class="inline-link" id="versionsModalBtn" data-i18n="hero.viewAll">View all</button>
+            </div>
+            <div class="meta-live">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">99.9% uptime · Low-ping EU nodes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-media-glow" aria-hidden="true"></div>
+          <video
+            class="character-media hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            poster="./assets/heroposter.webp"
+            aria-label="Minecraft friends riding a happy ghast together"
+          >
+            <source src="./assets/hero.webm" type="video/webm" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2: HOSTING (Pastel Amber / Peach) ========== -->
+    <section class="section-band band-peach" id="features">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow" data-i18n="speed.eyebrow">PERFORMANCE</p>
+          <h2 class="section-title" data-i18n-html="speed.title">
+            ZERO-LAG<br />
+            SERVER HOSTING.
+          </h2>
+          <p class="section-subtitle" data-i18n="speed.subtitle">
+            Spin up your world on fast NVMe hardware in Europe, invite your friends, and actually enjoy 20 TPS — even with heavy modpacks.
+          </p>
+        </div>
+
+        <div class="hosting-stage">
+          <div class="hosting-visual reveal">
+            <video
+              class="character-media elytra-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              poster="./assets/steve_elytra-poster.webp"
+              aria-label="Steve flying fast with Elytra representing zero-lag hosting"
+            >
+              <source src="./assets/steve_elytra.webm" type="video/webm" />
+            </video>
+            <div class="console-preview">
+              <div class="console-bar">
+                <span class="console-dot coral"></span>
+                <span class="console-dot yellow"></span>
+                <span class="console-dot mint"></span>
+                <span class="console-title">panel.zuvacka.eu / console</span>
+              </div>
+              <pre class="console-lines"><code><span class="c-muted">[12:41:02]</span> <span class="c-sky">[INFO]</span> Starting server on EU-Central (NVMe Gen4)...
+<span class="c-muted">[12:41:05]</span> <span class="c-peach">[MODS]</span> Loaded Paper 1.21.5 + 24 plugins in 3.1s
+<span class="c-muted">[12:41:06]</span> <span class="c-mint">[DONE]</span> Server online! TPS: <strong class="c-mint">20.0</strong> | Ping: <strong class="c-mint">18ms</strong>
+<span class="c-muted">[12:41:14]</span> <span class="c-yellow">[JOIN]</span> Matej joined the game
+<span class="c-muted">[12:41:16]</span> <span class="c-pink">[JOIN]</span> Kika joined the game</code></pre>
+            </div>
+          </div>
+
+          <aside class="compat-rail reveal" aria-label="Supported server software">
+            <div class="compat-badge">
+              <span class="compat-icon" style="color: var(--pastel-mint)">P</span>
+              <span class="compat-label">Paper</span>
+            </div>
+            <div class="compat-badge">
+              <span class="compat-icon" style="color: var(--pastel-peach)">F</span>
+              <span class="compat-label">Fabric</span>
+            </div>
+            <div class="compat-badge">
+              <span class="compat-icon" style="color: var(--pastel-sky)">Fg</span>
+              <span class="compat-label">Forge</span>
+            </div>
+            <div class="compat-badge">
+              <span class="compat-icon" style="color: var(--pastel-lavender)">Pr</span>
+              <span class="compat-label">Purpur</span>
+            </div>
+            <div class="compat-badge">
+              <span class="compat-icon" style="color: var(--pastel-pink)">5M</span>
+              <span class="compat-label">FiveM</span>
+            </div>
+            <p class="compat-anno" data-i18n="speed.compat">--- Works with popular modpacks & plugins.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3: BUILT FOR PLAYERS (Pastel Bubblegum Pink) ========== -->
+    <section class="section-band band-pink">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="vibe.eyebrow">FOR REAL PLAYERS</p>
+            <h2 class="section-title" data-i18n-html="vibe.title">
+              HOSTING THAT<br />
+              JUST MAKES SENSE.
+            </h2>
+          </div>
+          <p class="section-side-copy" data-i18n="vibe.subtitle">
+            No bloated enterprise jargon or shady renewals. Built by a small team of Minecraft nerds who wanted hosting to actually feel fun.
+          </p>
+        </div>
+
+        <div class="character-row">
+          <div class="char-slot reveal">
+            <div class="char-media-box">
+              <video autoplay loop muted playsinline poster="./assets/steve_money_dance-poster.webp" aria-label="Steve celebrating affordable credit pricing">
+                <source src="./assets/steve_money_dance.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="char-caption">
+              <span class="char-anno" data-i18n="vibe.c1.anno">--- Fair price!</span>
+              <h3 data-i18n="vibe.c1.title">Pay Only What You Use</h3>
+              <p data-i18n="vibe.c1.desc">1 credit = €0.01. Credits never expire and you can pause or scale anytime.</p>
+            </div>
+          </div>
+
+          <div class="char-slot reveal">
+            <div class="char-media-box">
+              <video autoplay loop muted playsinline poster="./assets/steve_bread_shine-poster.webp" aria-label="Steve holding shiny bread representing freshly baked simple setup">
+                <source src="./assets/steve_bread_shine.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="char-caption">
+              <span class="char-anno" data-i18n="vibe.c2.anno">--- Fresh!</span>
+              <h3 data-i18n="vibe.c2.title">1-Click Fresh Setup</h3>
+              <p data-i18n="vibe.c2.desc">Pick a version, name your world, press start. No Linux commands needed.</p>
+            </div>
+          </div>
+
+          <div class="char-slot reveal">
+            <div class="char-media-box">
+              <video autoplay loop muted playsinline poster="./assets/bedrock_break-poster.webp" aria-label="Breaking bedrock representing rock-solid protection and zero limits">
+                <source src="./assets/bedrock_break.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="char-caption">
+              <span class="char-anno" data-i18n="vibe.c3.anno">--- Solid!</span>
+              <h3 data-i18n="vibe.c3.title">Bedrock Protection</h3>
+              <p data-i18n="vibe.c3.desc">Always-on DDoS shield & reliable EU infrastructure keep your world safe.</p>
+            </div>
+          </div>
+
+          <div class="char-slot reveal">
+            <div class="char-media-box">
+              <video autoplay loop muted playsinline poster="./assets/steve_wave-poster.webp" aria-label="Steve waving hello representing human player support">
+                <source src="./assets/steve_wave.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="char-caption">
+              <span class="char-anno" data-i18n="vibe.c4.anno">--- Wave hi!</span>
+              <h3 data-i18n="vibe.c4.title">Human Support</h3>
+              <p data-i18n="vibe.c4.desc">Real players answer on Discord & email. No robotic copy-paste replies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 4: EVERYTHING INSIDE (Pastel Lavender) ========== -->
+    <section class="section-band band-lavender">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow" data-i18n="tools.eyebrow">CONTROL PANEL</p>
+          <h2 class="section-title" data-i18n-html="tools.title">
+            PLAY WITH<br />
+            YOUR FRIENDS.
+          </h2>
+          <p class="section-subtitle" data-i18n="tools.subtitle">
+            Everything you need to run a smooth SMP or modded world, packed inside our clean custom panel powered by Pterodactyl.
+          </p>
+        </div>
+
+        <div class="four-tile-grid">
+          <article class="tile-item reveal">
+            <h3 class="tile-label" data-i18n="tools.t1.title">AI Helper</h3>
+            <div class="tile-visual tile-chat">
+              <div class="bubble bubble-user" data-i18n="tools.t1.q">Server crashed after adding mods :(</div>
+              <div class="bubble bubble-bot" data-i18n="tools.t1.a">Missing GeckoLib 1.21.5 — fix in 1 click!</div>
+            </div>
+          </article>
+
+          <article class="tile-item reveal">
+            <h3 class="tile-label" data-i18n="tools.t2.title">Sub-Users</h3>
+            <div class="tile-visual tile-squad">
+              <div class="squad-title">My Survival SMP</div>
+              <div class="squad-faces" aria-hidden="true">
+                <span class="face f-sky"></span>
+                <span class="face f-peach"></span>
+                <span class="face f-mint"></span>
+                <span class="face f-pink"></span>
+              </div>
+              <span class="squad-note" data-i18n="tools.t2.note">Share console safely</span>
+            </div>
+          </article>
+
+          <article class="tile-item reveal">
+            <h3 class="tile-label" data-i18n="tools.t3.title">Auto Backups</h3>
+            <div class="tile-visual tile-backups">
+              <div class="backup-row"><span>world_backup_01.zip</span><span class="c-mint">OK</span></div>
+              <div class="backup-row"><span>world_backup_02.zip</span><span class="c-mint">OK</span></div>
+              <div class="backup-row"><span>pre_nether_update.zip</span><span class="c-lavender">Saved</span></div>
+            </div>
+          </article>
+
+          <article class="tile-item reveal">
+            <h3 class="tile-label" data-i18n="tools.t4.title">Credit Wallet</h3>
+            <div class="tile-visual tile-wallet">
+              <div class="wallet-amount">1,250 <small>CR</small></div>
+              <div class="wallet-sub" data-i18n="tools.t4.sub">= €12.50 · Never expires</div>
+              <div class="wallet-tag">COMGATE · CARD · QR</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 5: PRICING & COMPARISON (Pastel Mint / Lime) ========== -->
+    <section class="section-band band-mint" id="pricing">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="pricing.eyebrow">SIMPLE PRICING</p>
+            <h2 class="section-title" data-i18n-html="pricing.title">
+              FAST.<br />
+              FRIENDLY.<br />
+              FOR EVERYONE.
+            </h2>
+          </div>
+          <p class="section-side-copy" data-i18n="pricing.subtitle">
+            Transparent credit pricing with zero hidden renewals. Start small for your duo or scale up for a full modded community.
+          </p>
+        </div>
+
+        <!-- Billing Toggle + Plans Grid -->
+        <div class="pricing-controls reveal">
+          <div class="billing-toggle" role="group" aria-label="Billing mode">
+            <button type="button" class="toggle-btn active" data-billing="monthly" id="billMonthlyBtn" data-i18n="pricing.monthly">Monthly Plan</button>
+            <button type="button" class="toggle-btn" data-billing="credits" id="billCreditsBtn" data-i18n="pricing.credits">Credits (1 CR = €0.01)</button>
+          </div>
+          <span class="pricing-note" data-i18n="pricing.refund">14-day refund on unused credits · Instant activation</span>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card reveal">
+            <div class="plan-top">
+              <span class="plan-tier c-mint" data-i18n="plan.p1.name">DUO / STARTER</span>
+              <span class="plan-players" data-i18n="plan.p1.players">2–5 players</span>
+            </div>
+            <div class="plan-price" data-monthly="€2.90" data-credits="290 CR">€2.90<small data-i18n="pricing.perMo">/mo</small></div>
+            <ul class="plan-specs">
+              <li><strong>2 GB</strong> DDR4/DDR5 RAM</li>
+              <li><strong>10 GB</strong> NVMe Storage</li>
+              <li><strong>100%</strong> Shared vCPU Burst</li>
+              <li data-i18n="plan.common.ddos">DDoS Protection & AI Helper</li>
+            </ul>
+            <button type="button" class="plan-cta" data-select-plan="Starter" data-i18n="plan.cta">PICK STARTER</button>
+          </article>
+
+          <article class="plan-card plan-featured reveal">
+            <div class="plan-top">
+              <span class="plan-tier c-yellow" data-i18n="plan.p2.name">SQUAD SMP ★</span>
+              <span class="plan-players" data-i18n="plan.p2.players">5–12 players</span>
+            </div>
+            <div class="plan-price" data-monthly="€5.90" data-credits="590 CR">€5.90<small data-i18n="pricing.perMo">/mo</small></div>
+            <ul class="plan-specs">
+              <li><strong>4 GB</strong> DDR4/DDR5 RAM</li>
+              <li><strong>25 GB</strong> NVMe Storage</li>
+              <li><strong>200%</strong> High-Priority vCPU</li>
+              <li data-i18n="plan.common.all">Auto Backups + Free Subdomain</li>
+            </ul>
+            <button type="button" class="plan-cta plan-cta-primary" data-select-plan="Squad SMP" data-i18n="plan.ctaPopular">LAUNCH SQUAD</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <div class="plan-top">
+              <span class="plan-tier c-sky" data-i18n="plan.p3.name">MODDED</span>
+              <span class="plan-players" data-i18n="plan.p3.players">10–25 players</span>
+            </div>
+            <div class="plan-price" data-monthly="€11.90" data-credits="1,190 CR">€11.90<small data-i18n="pricing.perMo">/mo</small></div>
+            <ul class="plan-specs">
+              <li><strong>8 GB</strong> DDR4/DDR5 RAM</li>
+              <li><strong>50 GB</strong> NVMe Storage</li>
+              <li><strong>300%</strong> High-Priority vCPU</li>
+              <li data-i18n="plan.common.mod">All-the-Mods / Fabric Ready</li>
+            </ul>
+            <button type="button" class="plan-cta" data-select-plan="Modded" data-i18n="plan.ctaMod">PICK MODDED</button>
+          </article>
+
+          <article class="plan-card reveal">
+            <div class="plan-top">
+              <span class="plan-tier c-pink" data-i18n="plan.p4.name">NETWORK</span>
+              <span class="plan-players" data-i18n="plan.p4.players">25+ / FiveM</span>
+            </div>
+            <div class="plan-price" data-monthly="€19.90" data-credits="1,990 CR">€19.90<small data-i18n="pricing.perMo">/mo</small></div>
+            <ul class="plan-specs">
+              <li><strong>16 GB</strong> DDR4/DDR5 RAM</li>
+              <li><strong>100 GB</strong> NVMe Storage</li>
+              <li><strong>400%</strong> Dedicated Threads</li>
+              <li data-i18n="plan.common.vip">Priority Discord Support</li>
+            </ul>
+            <button type="button" class="plan-cta" data-select-plan="Network" data-i18n="plan.ctaNet">PICK NETWORK</button>
+          </article>
+        </div>
+
+        <!-- Two-column split (Essential Mod style!) -->
+        <div class="split-showcase" id="compare">
+          <div class="split-col reveal">
+            <h3 class="split-heading" data-i18n="compare.leftTitle">Ditch the free-host queues!</h3>
+            <p class="split-desc" data-i18n="compare.leftDesc">Tired of waiting 15 minutes just to load a laggy chunk? Switch to Zuvacka and keep your world online 24/7.</p>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th data-i18n="compare.feature">Feature</th>
+                  <th data-i18n="compare.free">Free Hosts</th>
+                  <th class="c-mint">+ZUVACKA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="compare.r1">Startup Queue</td>
+                  <td class="c-muted">10–40 min</td>
+                  <td class="c-mint">~10 sec</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r2">Online 24/7</td>
+                  <td class="c-muted" data-i18n="compare.sleeps">Sleeps when empty</td>
+                  <td class="c-mint" data-i18n="compare.always">Always on</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r3">Ads & Popups</td>
+                  <td class="c-muted" data-i18n="compare.everywhere">Everywhere</td>
+                  <td class="c-mint" data-i18n="compare.zero">Zero ads</td>
+                </tr>
+                <tr>
+                  <td data-i18n="compare.r4">Modpacks</td>
+                  <td class="c-muted" data-i18n="compare.limited">Very limited</td>
+                  <td class="c-mint" data-i18n="compare.full">Full FTP + 1-click</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="split-col reveal">
+            <h3 class="split-heading" data-i18n="compare.rightTitle">Estimate your squad size</h3>
+            <p class="split-desc" data-i18n="compare.rightDesc">Slide to see the exact RAM and monthly credit cost you actually need — no overpaying.</p>
+            <div class="estimator-box">
+              <div class="est-row">
+                <label for="playerSlider" data-i18n="est.players">Players online</label>
+                <span class="est-value c-mint" id="playerCountLabel">6 players</span>
+              </div>
+              <input type="range" id="playerSlider" min="2" max="40" value="6" step="1" class="pixel-slider" />
+
+              <div class="est-row est-type-row">
+                <span data-i18n="est.type">Server type</span>
+                <div class="est-pills">
+                  <button type="button" class="est-pill active" data-mult="1" data-type="Vanilla / Paper">Vanilla</button>
+                  <button type="button" class="est-pill" data-mult="1.5" data-type="Plugins / SMP">Plugins</button>
+                  <button type="button" class="est-pill" data-mult="2" data-type="Heavy Mods">Modded</button>
+                </div>
+              </div>
+
+              <div class="est-result">
+                <div>
+                  <span class="est-rec-label" data-i18n="est.recommended">Recommended</span>
+                  <strong class="est-rec-name" id="estPlanName">Squad SMP · 4 GB RAM</strong>
+                </div>
+                <div class="est-rec-price" id="estPriceLabel">€5.90<small>/mo</small></div>
+              </div>
+              <button type="button" class="plan-cta plan-cta-primary" id="estDeployBtn" data-i18n="est.cta">DEPLOY THIS CONFIG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 6: TESTIMONIALS CAROUSEL (Pastel Sky Blue) ========== -->
+    <section class="section-band band-sky">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow" data-i18n="reviews.eyebrow">COMMUNITY</p>
+          <h2 class="section-title" data-i18n-html="reviews.title">
+            WHAT PLAYERS SAY<br />
+            ABOUT ZUVACKA.
+          </h2>
+          <p class="section-subtitle" data-i18n="reviews.subtitle">
+            Real feedback from friends, SMP admins, and modpack builders.
+          </p>
+        </div>
+
+        <div class="carousel-wrap reveal" aria-roledescription="carousel" aria-label="Player reviews">
+          <button type="button" class="carousel-arrow" id="prevReviewBtn" aria-label="Previous review">
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+
+          <div class="carousel-track">
+            <article class="review-card review-ghost" id="ghostPrev" aria-hidden="true">
+              <p class="review-quote"></p>
+              <span class="review-author"></span>
+            </article>
+
+            <article class="review-card review-active" id="activeReview">
+              <p class="review-quote" id="activeReviewQuote"></p>
+              <span class="review-author" id="activeReviewAuthor"></span>
+            </article>
+
+            <article class="review-card review-ghost" id="ghostNext" aria-hidden="true">
+              <p class="review-quote"></p>
+              <span class="review-author"></span>
+            </article>
+          </div>
+
+          <button type="button" class="carousel-arrow" id="nextReviewBtn" aria-label="Next review">
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="reviewDots" role="tablist" aria-label="Select review"></div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 7: FAQ (Pastel Butter Yellow) ========== -->
+    <section class="section-band band-yellow" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-visual reveal">
+          <video
+            class="character-media spyglass-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            poster="./assets/steve_spyglass-poster.webp"
+            aria-label="Steve looking through a spyglass at frequently asked questions"
+          >
+            <source src="./assets/steve_spyglass.webm" type="video/webm" />
+          </video>
+        </div>
+
+        <div class="faq-content reveal">
+          <h2 class="section-title faq-title" data-i18n="faq.title">FAQ</h2>
+
+          <div class="accordion" id="faqAccordion">
+            <div class="acc-item is-open">
+              <button type="button" class="acc-trigger" aria-expanded="true">
+                <span data-i18n="faq.q1">How fast is my server online after paying?</span>
+                <span class="acc-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <p data-i18n="faq.a1">Your server is provisioned automatically on our Pterodactyl panel within about 30 seconds. Pick your Minecraft version or modpack, click Start, and share the IP with your friends right away.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span data-i18n="faq.q2">How do Zuvacka credits work?</span>
+                <span class="acc-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <p data-i18n="faq.a2">Simple math: 1 credit = €0.01. Top up safely with Comgate (card, Apple/Google Pay, bank QR), your credits never expire, and unused credits can be refunded within 14 days.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span data-i18n="faq.q3">Can I move my world from Aternos or another host?</span>
+                <span class="acc-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <p data-i18n="faq.a3">Yes! Download your world folder, upload it via the built-in file manager or SFTP, and keep playing with zero queues and full control over plugins and configs.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span data-i18n="faq.q4">What games and modloaders do you support?</span>
+                <span class="acc-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <p data-i18n="faq.a4">We support Minecraft Java (Vanilla, Paper, Purpur, Spigot, Fabric, Forge, NeoForge), Minecraft Bedrock, and FiveM. Custom JAR uploads are always allowed.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span data-i18n="faq.q5">Can I cancel anytime or withdraw from my contract?</span>
+                <span class="acc-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <p data-i18n="faq.a5">Of course. No lock-ins and no dark patterns. You can stop renewals in one click or use the online contract withdrawal link in our footer (§ 20a EU consumer protection).</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="mailto:ahoj@zuvacka.eu" class="faq-more-link" data-i18n="faq.more">Ask us anything on email &#8599;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 8: NEWSLETTER BAR (Exact Essential Mod Style) ========== -->
+    <section class="section-band band-newsletter">
+      <div class="container newsletter-grid reveal">
+        <h2 class="newsletter-title" data-i18n-html="news.title">
+          SUBSCRIBE<br />
+          FOR DEALS
+        </h2>
+        <div class="newsletter-chevrons" aria-hidden="true">&raquo;&raquo;&raquo;</div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="input-group">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Your email address..."
+              data-i18n-placeholder="news.placeholder"
+              required
+            />
+            <button type="submit" id="newsletterSubmitBtn" data-i18n="news.cta">SUBSCRIBE</button>
+          </div>
+          <p class="newsletter-legal" id="newsletterMsg" data-i18n-html="news.legal">
+            By signing up you accept our <a href="#footer" data-open-terms>Terms &amp; Conditions</a>. Zero spam, only promos &amp; updates.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER (Exact Essential Mod Rainbow Marquee + 4 Columns) ========== -->
+  <footer class="footer" id="footer">
+    <!-- Full-bleed Rainbow Pastel Pixel Wordmark Marquee -->
+    <div class="wordmark-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="wm-item c-coral"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-peach"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-yellow"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-mint"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-sky"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-lavender"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-pink"><span class="pixel-plus"></span>ZUVACKA</span>
+        <!-- Duplicate for seamless infinite loop -->
+        <span class="wm-item c-coral"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-peach"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-yellow"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-mint"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-sky"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-lavender"><span class="pixel-plus"></span>ZUVACKA</span>
+        <span class="wm-item c-pink"><span class="pixel-plus"></span>ZUVACKA</span>
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3 data-i18n="footer.product">Product</h3>
+        <ul>
+          <li><a href="#pricing" data-open-launch data-i18n="footer.launch">Launch Server</a></li>
+          <li><a href="https://panel.zuvacka.eu" target="_blank" rel="noopener noreferrer" data-i18n="footer.panel">Game Panel &#8599;</a></li>
+          <li><a href="#features" data-i18n="footer.features">Features</a></li>
+          <li><a href="#pricing" data-i18n="footer.pricing">Pricing &amp; Credits</a></li>
+          <li><a href="#compare" data-i18n="footer.compare">Why Switch</a></li>
+          <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="footer.community">Community</h3>
+        <ul>
+          <li><a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord &#8599;</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok &#8599;</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube &#8599;</a></li>
+          <li><a href="https://github.com/TobisDeveloper" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+          <li><a href="mailto:ahoj@zuvacka.eu">ahoj@zuvacka.eu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-i18n="footer.legal">Legal</h3>
+        <ul>
+          <li><a href="#legal-privacy" id="privacyLink" data-i18n="footer.privacy">Privacy Policy</a></li>
+          <li><a href="#legal-terms" id="termsLink" data-open-terms data-i18n="footer.terms">Terms &amp; Conditions (VOP)</a></li>
+          <li><button type="button" class="footer-link-btn" id="withdrawBtn" data-i18n="footer.withdraw">Withdraw from Contract (§ 20a)</button></li>
+          <li><a href="mailto:legal@zuvacka.eu">legal@zuvacka.eu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-made">Made by <a href="https://zuvacka.eu" class="c-mint">Players &#8599;</a></h3>
+        <address class="footer-address">
+          Zuvacka &amp; Co, s.r.o.<br />
+          zuvacka.eu<br />
+          ahoj@zuvacka.eu<br />
+          +421 902 526 880<br />
+          Slovakia, European Union
+        </address>
+        <p class="footer-copy">&copy; 2026 Zuvacka.eu</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== LAUNCH SERVER MODAL ========== -->
+  <div class="modal-backdrop" id="launchModal" hidden aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="launchModalTitle">
+      <div class="modal-head">
+        <h2 id="launchModalTitle" data-i18n="modal.title">LAUNCH YOUR SERVER</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form class="modal-body" id="launchForm">
+        <div class="form-field">
+          <label for="serverGame" data-i18n="modal.game">Game / Software</label>
+          <select id="serverGame">
+            <option value="Minecraft Paper 1.21.5">Minecraft Java — Paper 1.21.5 (Recommended)</option>
+            <option value="Minecraft Fabric Modded">Minecraft Java — Fabric / Modpacks</option>
+            <option value="Minecraft Forge">Minecraft Java — Forge / NeoForge</option>
+            <option value="Minecraft Bedrock">Minecraft Bedrock Edition</option>
+            <option value="FiveM">FiveM Roleplay Server</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="serverPlan" data-i18n="modal.plan">Server Plan</label>
+          <select id="serverPlan">
+            <option value="Starter|2.90|290">Starter — 2 GB RAM (€2.90/mo · 290 CR)</option>
+            <option value="Squad SMP|5.90|590" selected>Squad SMP — 4 GB RAM (€5.90/mo · 590 CR)</option>
+            <option value="Modded|11.90|1190">Modded — 8 GB RAM (€11.90/mo · 1,190 CR)</option>
+            <option value="Network|19.90|1990">Network — 16 GB RAM (€19.90/mo · 1,990 CR)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="serverName" data-i18n="modal.name">Subdomain Name</label>
+          <div class="subdomain-wrap">
+            <input type="text" id="serverName" placeholder="my-squad-smp" pattern="[a-zA-Z0-9-]+" required />
+            <span class="subdomain-suffix">.zuvacka.eu</span>
+          </div>
+        </div>
+
+        <div class="modal-summary">
+          <div>
+            <span data-i18n="modal.total">Estimated Total</span>
+            <strong id="modalTotalText">€5.90 / month</strong>
+          </div>
+          <span class="c-mint modal-credit-note" id="modalCreditNote">590 credits</span>
+        </div>
+
+        <button type="submit" class="modal-submit" data-i18n="modal.submit">CONTINUE TO PANEL &rarr;</button>
+        <p class="modal-foot-note" data-i18n="modal.note">Redirects to panel.zuvacka.eu · 14-day unused credit refund</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== SUPPORTED VERSIONS MODAL ========== -->
+  <div class="modal-backdrop" id="versionsModal" hidden aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="versionsModalTitle">
+      <div class="modal-head">
+        <h2 id="versionsModalTitle" data-i18n="ver.title">SUPPORTED VERSIONS</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro" data-i18n="ver.intro">Every major Minecraft release and modloader runs out of the box, plus custom JAR support.</p>
+        <div class="versions-grid">
+          <div class="ver-group">
+            <h3 class="c-mint">Paper / Purpur</h3>
+            <p>1.21.5, 1.21.4, 1.20.6, 1.19.4, 1.18.2, 1.16.5, 1.12.2, 1.8.8</p>
+          </div>
+          <div class="ver-group">
+            <h3 class="c-peach">Fabric / Forge</h3>
+            <p>NeoForge, Forge 1.20.1, Fabric 1.21.x, CurseForge &amp; Modrinth packs</p>
+          </div>
+          <div class="ver-group">
+            <h3 class="c-sky">Bedrock</h3>
+            <p>Latest official BDS + Geyser crossplay (Java &amp; Mobile/Console)</p>
+          </div>
+          <div class="ver-group">
+            <h3 class="c-pink">FiveM</h3>
+            <p>TXAdmin included, clean EU routing, DDoS protection</p>
+          </div>
+        </div>
+        <button type="button" class="modal-submit" data-close-modal data-open-launch data-i18n="nav.cta">START SERVER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== § 20a CONTRACT WITHDRAWAL MODAL ========== -->
+  <div class="modal-backdrop" id="withdrawModal" hidden aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="withdrawModalTitle">
+      <div class="modal-head">
+        <h2 id="withdrawModalTitle" data-i18n="wd.title">WITHDRAW FROM CONTRACT (§ 20a)</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <form class="modal-body" id="withdrawForm">
+        <p class="modal-intro" data-i18n="wd.intro">In accordance with EU Directive 2023/2673 (§ 20a Act 108/2024 Z. z.), submit your withdrawal request online. Confirmation is sent to your email immediately.</p>
+        <div class="form-field">
+          <label for="wdName" data-i18n="wd.name">Full Name</label>
+          <input type="text" id="wdName" required placeholder="Ján Novák" />
+        </div>
+        <div class="form-field">
+          <label for="wdEmail" data-i18n="wd.email">Account Email</label>
+          <input type="email" id="wdEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="wdOrder" data-i18n="wd.order">Order / Contract ID</label>
+          <input type="text" id="wdOrder" required placeholder="ZUV-2026-0001" />
+        </div>
+        <button type="submit" class="modal-submit modal-submit-warn" data-i18n="wd.submit">CONFIRM WITHDRAWAL</button>
+        <p class="modal-foot-note" id="wdResult" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
