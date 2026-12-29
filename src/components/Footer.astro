@@ -11,64 +11,61 @@ const rainbow = [
 ---
 
 <footer class="footer" id="footer">
-  <!-- Rainbow pastel marquee with real Zuvacka bubblegum logo -->
+  <!-- Essential.gg Rainbow Marquee with real Zuvacka bubblegum logo -->
   <div class="wordmark-marquee" aria-hidden="true">
     <div class="marquee-track">
       {[...rainbow, ...rainbow].map((color) => (
         <span class="wm-item" style={`color: ${color}`}>
-          <img src={`${base}/assets/zuvacka-logo.png`} alt="" class="pixel-img" width="40" height="36" />
+          <img src={`${base}/assets/zuvacka-logo.png`} alt="" class="pixel-img" width="44" height="40" />
           ZUVACKA
         </span>
       ))}
     </div>
   </div>
 
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <a href="#top" class="brand">
-          <img src={`${base}/assets/zuvacka-logo.png`} alt="Zuvacka logo" class="brand-logo pixel-img" width="34" height="31" />
-          <span class="brand-word">ZUVACKA</span>
-        </a>
-        <p class="footer-brand-desc">
-          Jednoduchý herný hosting pre Minecraft &amp; FiveM. Zapneš = platíš, vypneš = len drobné za bezpečný disk.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Hosting</h3>
-        <ul>
-          <li><a href="#cennik">Cenník (Bubble / Puff / Stretch)</a></li>
-          <li><a href="#mody">Paper, Purpur &amp; Mody</a></li>
-          <li><a href="#preco-my">Prečo Zuvacka</a></li>
-          <li><a href="https://panel.zuvacka.eu" target="_blank" rel="noopener noreferrer">Herný panel ↗</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Komunita</h3>
-        <ul>
-          <li><a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord ↗</a></li>
-          <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok ↗</a></li>
-          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-          <li><a href="mailto:ahoj@zuvacka.eu">ahoj@zuvacka.eu</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Právne</h3>
-        <ul>
-          <li><a href="#footer">VOP</a></li>
-          <li><a href="#footer">Ochrana osobných údajov</a></li>
-          <li><button type="button" class="footer-link-btn" id="withdrawBtn">Odstúpiť od zmluvy (§ 20a)</button></li>
-          <li><a href="mailto:legal@zuvacka.eu">legal@zuvacka.eu</a></li>
-        </ul>
-      </div>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h3>Produkt</h3>
+      <ul>
+        <li><a href="#cennik">Cenník (Bubble / Puff / Stretch)</a></li>
+        <li><a href="#mody">Paper, Purpur &amp; Mody</a></li>
+        <li><a href="#preco-my">Prečo Zuvacka</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://panel.zuvacka.eu" target="_blank" rel="noopener noreferrer">Herný panel ↗</a></li>
+      </ul>
     </div>
 
-    <div class="footer-bottom">
-      <span>© 2026 Zuvacka &amp; Co, s.r.o. · Slovensko, EÚ · +421 902 526 880</span>
-      <span>Platby: Stripe &amp; Paysafecard · Ceny v EUR (€)</span>
+    <div class="footer-col">
+      <h3>Komunita</h3>
+      <ul>
+        <li><a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord ↗</a></li>
+        <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok ↗</a></li>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+        <li><a href="mailto:ahoj@zuvacka.eu">ahoj@zuvacka.eu</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Právne</h3>
+      <ul>
+        <li><a href="#footer">VOP</a></li>
+        <li><a href="#footer">Ochrana osobných údajov</a></li>
+        <li><button type="button" class="footer-link-btn" id="withdrawBtn">Odstúpiť od zmluvy (§ 20a)</button></li>
+        <li><a href="mailto:legal@zuvacka.eu">legal@zuvacka.eu</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Made by <a href="https://zuvacka.eu" class="c-pink">Players ↗</a></h3>
+      <address class="footer-address">
+        Zuvacka &amp; Co, s.r.o.<br />
+        zuvacka.eu<br />
+        +421 902 526 880<br />
+        Slovensko, Európska únia<br />
+        Stripe &amp; Paysafecard · EUR (€)
+      </address>
+      <p class="footer-copy">© 2026 Zuvacka.eu</p>
     </div>
   </div>
 </footer>

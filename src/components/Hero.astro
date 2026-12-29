@@ -5,11 +5,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <section class="section band-hero" id="top">
   <div class="container hero-grid">
     <div>
-      <div class="hero-brand-chip">
-        <img src={`${base}/assets/zuvacka-logo.png`} alt="" class="pixel-img" width="22" height="20" />
-        <span>Pay-as-you-play hosting · iba v €</span>
-      </div>
-
       <h1 class="hero-title">
         ZAPNEŠ.<br />
         HRÁŠ.<br />
@@ -25,26 +20,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="hero-price-strip">
         <div class="price-chip"><span>Bubble 2 GB</span> <strong>0,03 €/hod</strong></div>
         <div class="price-chip"><span>Víkend (3 dni)</span> <strong>od 1,09 €</strong></div>
-        <div class="price-chip"><span>Vypnutý disk</span> <strong>0,02 €/GB/mes</strong></div>
+        <div class="price-chip"><span>Disk</span> <strong>0,02 €/GB/mes</strong></div>
       </div>
 
-      <div class="hero-actions">
-        <button type="button" class="btn-pink" data-open-launch id="heroCtaBtn">
-          ⚡ VYTVORIŤ SERVER
-        </button>
-        <a href="#cennik" class="btn-ghost">Pozrieť cenník ↓</a>
+      <div class="hero-cta-stack">
+        <div class="hero-btn-row">
+          <button type="button" class="btn-pink" data-open-launch id="heroCtaBtn">
+            <svg class="cta-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M9 1L3 9H8L7 15L13 7H8L9 1Z" fill="currentColor" />
+            </svg>
+            <span>VYTVORIŤ SERVER</span>
+          </button>
+          <a href="#cennik" class="btn-ghost">CENNÍK ↓</a>
+        </div>
+        <div class="anno-branch" aria-hidden="true">
+          <span class="anno-line"></span>
+          <span>Hotovo do 30 sekúnd · Stripe &amp; Paysafecard · Iba v €</span>
+        </div>
       </div>
 
       <div class="hero-trust">
         <span class="trust-item"><span class="dot-mint" aria-hidden="true"></span> EU servery · nízky ping</span>
         <span class="trust-item"><span class="pay-tag">Stripe</span> <span class="pay-tag">Paysafecard</span></span>
-        <span class="trust-item">Žiadne čakačky</span>
       </div>
     </div>
 
     <div class="hero-visual">
-      <div class="float-stat float-on">
-        <small>Server zapnutý</small>
+      <div class="hero-anno-tag tag-on">
+        <span>--- ZAPNUTÝ</span>
         <strong class="c-mint">od 0,03 € / hod</strong>
       </div>
 
@@ -60,8 +63,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <source src={`${base}/assets/hero.webm`} type="video/webm" />
       </video>
 
-      <div class="float-stat float-off">
-        <small>Server vypnutý</small>
+      <div class="hero-anno-tag tag-off">
+        <span>--- VYPNUTÝ</span>
         <strong class="c-peach">len 0,02 € / GB</strong>
       </div>
     </div>

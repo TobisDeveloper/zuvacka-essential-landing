@@ -208,22 +208,22 @@ const plansJson = JSON.stringify(PLANS);
       </div>
     </section>
 
-    <!-- ========== CTA & NOVINKY ========== -->
+    <!-- ========== CTA & NOVINKY (Essential.gg štýl) ========== -->
     <section class="section band-cta">
       <div class="container">
-        <div class="cta-card">
-          <div>
-            <h2>Pripravený na svet<br /><span class="c-pink">bez čakačky?</span></h2>
-            <p>Začni s balíkom Bubble už od 0,03 €/hod alebo na celý víkend za 1,09 €.</p>
-          </div>
-
-          <form class="cta-actions" id="newsletterForm">
-            <input type="email" class="news-input" id="newsEmail" placeholder="Tvoj e-mail na zľavy..." required />
-            <button type="submit" class="btn-pink">ODOBERAŤ</button>
-            <button type="button" class="btn-ghost" data-open-launch>Spustiť server →</button>
+        <div class="cta-grid">
+          <h2 class="cta-title">ODBER<br />ZĽAVOVÝCH KÓDOV</h2>
+          <div class="cta-chevrons" aria-hidden="true">&raquo;&raquo;&raquo;</div>
+          <form id="newsletterForm">
+            <div class="input-group">
+              <input type="email" class="news-input" id="newsEmail" placeholder="Tvoj e-mail na zľavy..." required />
+              <button type="submit" class="btn-pink">ODOBERAŤ</button>
+            </div>
+            <p id="newsMsg" style="margin-top: 10px; font-size: 0.8rem; color: var(--text-secondary);">
+              Prihlásením súhlasíš s VOP. Žiadny spam, len zľavy a novinky od Zuvacky.
+            </p>
           </form>
         </div>
-        <p id="newsMsg" style="margin-top: 12px; font-size: 0.84rem; color: var(--text-muted); text-align: right;" hidden></p>
       </div>
     </section>
   </main>
